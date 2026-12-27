@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+}
+
+.facet-random-group-list {
+  scrollbar-color: #94a3b8 #f1f5f9;
+  scrollbar-width: thin;
+}
+
+.facet-random-group-list::-webkit-scrollbar {
+  width: 10px;
+}
+
+.facet-random-group-list::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 9999px;
+}
+
+.facet-random-group-list::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border: 2px solid #f1f5f9;
+  border-radius: 9999px;
+}
+
+.practice-dark-page {
+  color-scheme: dark;
+  background-color: #0f172a;
+  color: #e2e8f0;
+}
+
+.settings-dark-modal {
+  color-scheme: dark;
+}
+
+.settings-dark-modal input:not([type="range"]):not([type="file"]),
+.settings-dark-modal select {
+  background-color: #1e293b;
+  color: #e2e8f0;
+}
+
+.settings-dark-modal input::placeholder {
+  color: #94a3b8;
+  opacity: 1;
+}
+
+.practice-dark-content [class~="bg-white"],
+.practice-dark-content [class~="bg-white/80"],
+.practice-dark-content [class~="bg-white/90"],
+.practice-dark-content [class~="bg-white/95"] {
+  background-color: #1e293b;
+}
+
+.practice-dark-content [class~="bg-slate-50"],
+.practice-dark-content [class~="bg-slate-50/70"] {
+  background-color: #273449;
+}
+
+.practice-dark-content [class~="bg-slate-100"] {
+  background-color: #334155;
+}
+
+.practice-dark-content [class~="bg-slate-200"] {
+  background-color: #475569;
+}
+
+.practice-dark-content [class~="bg-duo-lightBlue"],
+.practice-dark-content [class~="bg-duo-lightBlue/60"] {
+  background-color: #164e63;
+}
+
+.practice-dark-content [class~="bg-blue-50/50"] {
+  background-color: #172554;
+}
+
+.practice-dark-content [class~="bg-amber-50/70"] {
+  background-color: #422006;
+}
+
+.practice-dark-content [class~="bg-rose-50"] {
+  background-color: #4c0519;
+}
+
+.practice-dark-content [class~="bg-emerald-100"] {
+  background-color: #064e3b;
+}
+
+.practice-dark-content [class~="bg-amber-100"] {
+  background-color: #78350f;
+}
+
+.practice-dark-content [class~="text-slate-900"] {
+  color: #f1f5f9;
+}
+
+.practice-dark-content [class~="text-slate-800"] {
+  color: #e2e8f0;
+}
+
+.practice-dark-content [class~="text-slate-700"] {
+  color: #cbd5e1;
+}
+
+.practice-dark-content [class~="text-slate-600"],
+.practice-dark-content [class~="text-slate-500"],
+.practice-dark-content [class~="text-slate-400"] {
+  color: #94a3b8;
+}
+
+.practice-dark-content [class~="text-duo-darkBlue"] {
+  color: #bfdbfe;
+}
+
+.practice-dark-content [class~="text-duo-blue"] {
+  color: #7dd3fc;
+}
+
+.practice-dark-content [class~="text-emerald-800"] {
+  color: #a7f3d0;
+}
+
+.practice-dark-content [class~="text-amber-800"] {
+  color: #fde68a;
+}
+
+.practice-dark-content [class~="text-rose-800"] {
+  color: #fecdd3;
+}
+
+.practice-dark-content [class~="border-slate-100"],
+.practice-dark-content [class~="border-slate-200"] {
+  border-color: #334155;
+}
+
+.practice-dark-content [class~="border-slate-300"] {
+  border-color: #475569;
+}
+
+.practice-dark-content [class~="border-blue-200"] {
+  border-color: #1e40af;
+}
+
+.practice-dark-content [class~="border-amber-300"] {
+  border-color: #92400e;
+}
+
+.practice-dark-content [class~="border-rose-200"] {
+  border-color: #9f1239;
+}
+
+.practice-dark-content [class~="hover:bg-white"]:hover,
+.practice-dark-content [class~="hover:bg-slate-50"]:hover,
+.practice-dark-content [class~="hover:bg-slate-100"]:hover,
+.practice-dark-content [class~="hover:bg-blue-50"]:hover {
+  background-color: #475569;
+}
+
+.practice-dark-content [class~="hover:text-slate-900"]:hover,
+.practice-dark-content [class~="hover:text-slate-600"]:hover {
+  color: #f1f5f9;
+}
+
+.practice-dark-content input:focus,
+.practice-dark-content select:focus {
+  background-color: #1e293b;
+}

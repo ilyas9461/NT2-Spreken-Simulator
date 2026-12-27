@@ -1,0 +1,63 @@
+{
+  "name": "nt2-spreken-simulator",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "build:portable:win": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-portable.ps1"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.0",
+    "lucide-react": "^0.475.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vite": "^6.4.6"
+  },
+  "devDependencies": {
+    "@google/genai": "^3.12.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^4.7.0",
+    "autoprefixer": "^10.7.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "postcss": "^8.5.35",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^3.4.19",
+    "typescript": "~5.9.3"
+  },
+  "overrides": {
+    "minimatch@>=7.0.0 <11.0.8": "^11.0.27",
+    "semver@>=7.0.0 <7.8.6": "^7.8.6",
+    "tar@<=8.0.1": "^8.2.1"
+  },
+  "build": {
+    "appId": "nl.nt2.spreken.simulator",
+    "productName": "NT2 Spreken Simulator",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "src/data/opdrachten.json",
+      "!**/.env*"
+    ],
+    "extraResources": [
+      {
+        "from": ".portable-build/backend.cjs",
+        "to": "backend.cjs"
+      }
+    ],
+    "asarUnpack": [
+      "**/node_modules/esbuild/**/*",
+      "**/node_modules/@esbuild/**/*"
+    ]
+  }
+}
