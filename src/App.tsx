@@ -458,15 +458,26 @@ export function App() {
   };
 
   const handleImportOpdrachten = (newList: Opdracht[]) => {
-    setOpdrachten(newList);
-    localStorage.setItem(STORAGE_KEYS.OPDRACHTEN, JSON.stringify(newList));
-    setCurrentId(newList[0].id);
+    const normalized = newList.map((opdracht) => normalizeOpdrachtTiming(opdracht));
+    setOpdrachten(normalized);
+    localStorage.setItem(STORAGE_KEYS.OPDRACHTEN, JSON.stringify(normalized));
+    void saveOpdrachtenToBackend(normalized);
+    setSelectedCategoryFilter("ALL");
+    setSelectedDeelFilter("ALL");
+    setSearchQuery("");
+    setCurrentId(normalized[0].id);
   };
 
   const handleResetOpdrachten = () => {
-    const defaults = initialOpdrachtenData as Opdracht[];
+    const defaults = (initialOpdrachtenData as Opdracht[]).map((opdracht) =>
+      normalizeOpdrachtTiming(opdracht),
+    );
     setOpdrachten(defaults);
     localStorage.removeItem(STORAGE_KEYS.OPDRACHTEN);
+    void saveOpdrachtenToBackend(defaults);
+    setSelectedCategoryFilter("ALL");
+    setSelectedDeelFilter("ALL");
+    setSearchQuery("");
     setCurrentId(defaults[0].id);
   };
 
@@ -706,7 +717,8 @@ export function App() {
   };
 
   const handleDeleteAttempt = async (pogingId: string) => {
-    await deleteAttemptFromBackend(pogingId);
+    const deleted = await deleteAttemptFromBackend(pogingId);
+    if (!deleted) return;
     setHistory((prev) => {
       const updated = prev.filter((h) => h.id !== pogingId);
       localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(updated));
@@ -738,7 +750,8 @@ export function App() {
   };
 
   const handleDeleteExam = async (examenId: string) => {
-    await deleteExamFromBackend(examenId);
+    const deleted = await deleteExamFromBackend(examenId);
+    if (!deleted) return;
     setExams((prev) => {
       const updated = prev.filter((e) => e.id !== examenId);
       localStorage.setItem(STORAGE_KEYS.EXAMS, JSON.stringify(updated));

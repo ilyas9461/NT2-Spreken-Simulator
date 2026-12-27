@@ -11,7 +11,7 @@ De simulator bootst het echte DUO-computerexamen na (inclusief hardop uitgesprok
 ## ✨ Belangrijkste Functionaliteiten
 
 ### Voor Kandidaten / Gebruikers
-- **365 Echte Oefen- & Examenopdrachten**: Geordend per bestand/categorie (`Staatsexamen 2023`, `Staatsexamen 2024`, `Staatsexamen 2025`, `ad appel spreken B1`, `ofenen spreken_final-B1`) én voorzien van **184 uitgesneden illustraties/stripjes**.
+- **487 Echte Oefen- & Examenopdrachten**: Geordend per bestand/categorie (`Staatsexamen 2023`, `Staatsexamen 2024`, `Staatsexamen 2025`, `Ad appel`, `Oefenen B1`) en eigen opdrachten. De huidige dataset bevat **254 opdrachten met illustraties** en in totaal **354 uitgesneden PNG-afbeeldingen**.
 - **Realistische DUO Examen-flow**:
   1. Lees de *Situatie* en *Uw opdracht*.
   2. De gesprekspartner spreekt de vraag hardop uit via Nederlandse Text-to-Speech (TTS).
@@ -90,7 +90,8 @@ NT2-Spreken-Simulator/
 │   ├── apiPlugin.ts               # Lokale Node.js REST-API (geïntegreerd als Vite-middleware)
 │   ├── geminiEvaluator.ts         # Gemini-aanroepen aan serverzijde; API-sleutel blijft buiten de client
 │   ├── data/
-│   │   └── resultaten.json        # Persistente JSON-opslag van alle oefenpogingen & AI-scores
+│   │   ├── resultaten.json        # Persistente JSON-opslag van oefenpogingen & AI-scores
+│   │   └── examens.json           # Persistente JSON-opslag van afgelegde 16-vraagsexamens
 │   └── recordings/                # Opgeslagen audiobestanden (opdracht_<id>_<timestamp>.webm)
 ├── src/
 │   ├── components/
@@ -99,7 +100,7 @@ NT2-Spreken-Simulator/
 │   │   ├── ProgressDashboard.tsx  # Dashboard met statistieken, categorie-voortgang & audiospelers
 │   │   └── SettingsModal.tsx      # Gemini-status, modelkeuze, TTS-stem & JSON import/export
 │   ├── data/
-│   │   └── opdrachten.json        # Dataset met alle 365 unieke NT2 B1 spreekopdrachten
+│   │   └── opdrachten.json        # Dataset met alle 487 unieke NT2 B1 spreekopdrachten
 │   ├── services/
 │   │   ├── backendService.ts      # Frontend client voor de lokale Node.js API (/api/*)
 │   │   ├── geminiService.ts       # Clientproxy naar de Gemini-backend
@@ -129,6 +130,9 @@ Deze backend is bedoeld voor lokaal gebruik. Stel de server niet publiek beschik
 | `DELETE` | `/api/progress/:id` | Verwijdert een poging uit `resultaten.json` én verwijdert het bijbehorende audiobestand uit `server/recordings/`. |
 | `GET` | `/recordings/:file` | Streamt een opgeslagen audiobestand vanuit `server/recordings/` (met `Accept-Ranges` ondersteuning). |
 | `POST` | `/api/opdrachten` | Slaat wijzigingen of nieuw aangemaakte opdrachten direct op in `src/data/opdrachten.json`. |
+| `GET` | `/api/exams` | Haalt alle afgelegde 16-vraagsexamens op uit `server/data/examens.json`. |
+| `POST` | `/api/exams` | Slaat of werkt een compleet afgelegd examen bij. |
+| `DELETE` | `/api/exams/:id` | Verwijdert een afgelegd examen uit `server/data/examens.json`. |
 
 ### Gemini Audio-evaluatie & Model-fallback (`src/services/geminiService.ts`)
 - Opnames worden met de `MediaRecorder` vastgelegd op een spraak-geoptimaliseerde bitrate (`32 kbps` WebM/Opus of MP4), zodat de upload razendsnel is.
@@ -148,4 +152,3 @@ Wil je in de toekomst extra PDF-oefenboeken toevoegen?
 - `npm run dev` — Start de Vite ontwikkelserver + lokale Node.js backend.
 - `npm run build` — Controleert TypeScript-types (`tsc -b`) en bouwt de productiebundel in `./dist`.
 - `npm run preview` — Draait de gebouwde productiebundel lokaal (inclusief de lokale backend-middleware).
->>>>>>> 20ab0bd (eerste commit)
