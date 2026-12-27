@@ -58,7 +58,7 @@ npm ci
 npm run dev
 ```
 
-Open vervolgens de getoonde URL in je browser (standaard `http://localhost:5173`).
+Open vervolgens de getoonde URL in je browser (standaard `http://127.0.0.1:5300`).
 `.env.local` wordt door Git genegeerd. Deel dit bestand niet en herstart de server nadat je de sleutel hebt aangepast.
 
 ### 3. API-sleutel Instellen

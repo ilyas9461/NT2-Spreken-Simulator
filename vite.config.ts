@@ -9,5 +9,9 @@ export default defineConfig(({ mode }) => {
   return {
     root: projectRoot,
     plugins: [react(), nt2BackendPlugin(env.GEMINI_API_KEY)],
+    server: {
+      host: '127.0.0.1',
+      port: 5300,
+    },
   }
 })

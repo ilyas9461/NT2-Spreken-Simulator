@@ -9,6 +9,7 @@ interface EditOpdrachtModalProps {
   opdracht: Opdracht | null;
   categories?: string[];
   onSave: (updated: Opdracht) => void;
+  onDelete: (opdrachtId: number) => boolean;
 }
 
 export const EditOpdrachtModal: React.FC<EditOpdrachtModalProps> = ({
@@ -17,6 +18,7 @@ export const EditOpdrachtModal: React.FC<EditOpdrachtModalProps> = ({
   opdracht,
   categories = [],
   onSave,
+  onDelete,
 }) => {
   const [formData, setFormData] = useState<Opdracht>({
     id: 1,
@@ -70,6 +72,13 @@ export const EditOpdrachtModal: React.FC<EditOpdrachtModalProps> = ({
     e.preventDefault();
     onSave(formData);
     onClose();
+  };
+
+  const handleDelete = () => {
+    const confirmed = window.confirm(
+      `Weet u zeker dat u opdracht #${formData.id} "${formData.titel}" wilt verwijderen? Dit kan niet ongedaan worden gemaakt.`,
+    );
+    if (confirmed && onDelete(formData.id)) onClose();
   };
 
   return (
@@ -298,20 +307,29 @@ export const EditOpdrachtModal: React.FC<EditOpdrachtModalProps> = ({
             )}
           </div>
 
-          <div className="pt-4 border-t border-slate-200 flex justify-end gap-2">
+          <div className="pt-4 border-t border-slate-200 flex flex-wrap justify-between gap-2">
             <button
               type="button"
-              onClick={onClose}
-              className="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50"
+              onClick={handleDelete}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-sm font-medium"
             >
-              Annuleren
+              <Trash2 className="w-4 h-4" /> Verwijderen
             </button>
-            <button
-              type="submit"
-              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg bg-duo-blue hover:bg-duo-darkBlue text-white text-sm font-medium"
-            >
-              <Save className="w-4 h-4" /> Opslaan
-            </button>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={onClose}
+                className="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50"
+              >
+                Annuleren
+              </button>
+              <button
+                type="submit"
+                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg bg-duo-blue hover:bg-duo-darkBlue text-white text-sm font-medium"
+              >
+                <Save className="w-4 h-4" /> Opslaan
+              </button>
+            </div>
           </div>
         </form>
       </div>

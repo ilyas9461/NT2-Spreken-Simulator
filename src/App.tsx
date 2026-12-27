@@ -136,7 +136,7 @@ export function App() {
       const saved = localStorage.getItem(STORAGE_KEYS.OPDRACHTEN);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length >= (initialOpdrachtenData as Opdracht[]).length) {
+        if (Array.isArray(parsed) && parsed.length > 0) {
           return parsed.map((o: Opdracht) => normalizeOpdrachtTiming(o));
         }
       }
@@ -490,6 +490,23 @@ export function App() {
       return next;
     });
     setCurrentId(updated.id);
+  };
+
+  const handleDeleteOpdracht = (opdrachtId: number): boolean => {
+    const next = opdrachten.filter((opdracht) => opdracht.id !== opdrachtId);
+    if (next.length === 0 || next.length === opdrachten.length) {
+      window.alert("Er moet minimaal één opdracht overblijven.");
+      return false;
+    }
+
+    setOpdrachten(next);
+    localStorage.setItem(STORAGE_KEYS.OPDRACHTEN, JSON.stringify(next));
+    void saveOpdrachtenToBackend(next);
+    if (currentId === opdrachtId) {
+      const nextCurrent = filteredOpdrachten.find((opdracht) => opdracht.id !== opdrachtId);
+      setCurrentId(nextCurrent?.id ?? next[0].id);
+    }
+    return true;
   };
 
   const handleCreateNewOpdracht = () => {
@@ -1827,6 +1844,7 @@ export function App() {
                 setSelectedCategoryFilter(withCat.categorie);
               }
             }}
+            onDelete={handleDeleteOpdracht}
           />
         </div>
       </div>
