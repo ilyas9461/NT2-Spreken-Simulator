@@ -1,6 +1,5 @@
-<<<<<<< HEAD
 # NT2-Spreken-Simulator
-=======
+
 # 🇳🇱 Staatsexamen NT2 Programma I (B1) – Spreken Simulator & AI Examinator
 
 Een interactieve, lokale webapplicatie om te oefenen voor het **Staatsexamen NT2 Programma I (ERK-niveau B1) – Onderdeel Spreken (DUO / CvTE)**.
